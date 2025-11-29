@@ -153,9 +153,9 @@ export default function LearnAI() {
         <div className="flex justify-center mb-8">
           <div className="bg-white/20 backdrop-blur-sm rounded-lg p-2 flex space-x-2">
             {[
+              { id: 'study-buddy', label: '🤖 Study Bot', desc: 'Ask Questions' },
               { id: 'flashcards', label: '🃏 Flashcards', desc: 'Make Flashcards' },
-              { id: 'quiz', label: '📝 Quiz', desc: 'Create Quiz' },
-              { id: 'study-buddy', label: '🤖 Study Buddy', desc: 'Ask Questions' }
+              { id: 'quiz', label: '📝 Quiz', desc: 'Create Quiz' }
             ].map(tab => (
               <button
                 key={tab.id}
@@ -369,7 +369,9 @@ export default function LearnAI() {
                     </div>
                     <div className="bg-green-500/20 p-4 rounded-lg">
                       <p className="text-white font-medium">Study Buddy:</p>
-                      <p className="text-white/90">{chat.answer}</p>
+                      <div className="text-white/90 whitespace-pre-wrap break-words mt-2">
+                        {chat.answer}
+                      </div>
                     </div>
                   </div>
                 ))}
